@@ -174,11 +174,11 @@
 
             arguments: [],
             matchWebGLToCanvasSize: true,
-            dataUrl: "Build/Build.data.br",
-            frameworkUrl: "Build/Build.framework.js.br",
+            dataUrl: "Build/Build.data",
+            frameworkUrl: "Build/Build.framework.js",
 
 
-            codeUrl: "Build/Build.wasm.br",
+            codeUrl: "Build/Build.wasm",
 
 
             streamingAssetsUrl: "StreamingAssets",
