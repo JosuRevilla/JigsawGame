@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+				<title>Unity Web Player</title>
+
+				<link rel="stylesheet" href="TemplateData/style.css">
+</head>
+
+	<body>
+
+		<!-- Loading screen -->
+		<div id="loading-screen">
+
+			<div class="loading-content">
+
+				<div class="puzzle-loader">
+
+					<img
+						src="TemplateData/PuzzlePieces/top-left.png"
+						class="puzzle-piece piece-top-left"
+						alt=""
+                >
+
+						<img
+							src="TemplateData/PuzzlePieces/top-right.png"
+							class="puzzle-piece piece-top-right"
+							alt=""
+                >
+
+							<img
+								src="TemplateData/PuzzlePieces/bottom-left.png"
+								class="puzzle-piece piece-bottom-left"
+								alt=""
+                >
+
+								<img
+									src="TemplateData/PuzzlePieces/bottom-right.png"
+									class="puzzle-piece piece-moving"
+									id="moving-piece"
+									alt=""
+                >
+
+								</div>
+
+				<p id="loading-label">Preparando el puzle...</p>
+
+				<div id="loading-progress">
+					<div id="loading-progress-fill"></div>
+				</div>
+
+				<p id="loading-error" hidden=""></p>
+
+			</div>
+
+		</div>
+
+		<!-- Unity canvas -->
+		<canvas id="unity-canvas" tabindex="-1"></canvas>
+
+		<script src="TemplateData/script.js"></script>
+
+	</body>
+</html>

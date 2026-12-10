@@ -1,0 +1,229 @@
+/* GENERAL */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+}
+
+body {
+    text-align: center;
+    background: #171717;
+}
+
+/* UNITY CANVAS */
+
+#unity-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    z-index: 0;
+}
+
+/* LOADING SCREEN */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #171717;
+    color: white;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+}
+
+#loading-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* PUZZLE */
+
+.puzzle-loader {
+    --piece-size: clamp(88px, 23vw, 136px);
+    --overlap: 16px;
+
+    position: relative;
+
+    width: calc(var(--piece-size) * 2);
+    height: calc(var(--piece-size) * 2);
+}
+
+/* PIECES */
+
+.puzzle-piece {
+    position: absolute;
+
+    width: calc(var(--piece-size) + var(--overlap) * 2);
+    height: calc(var(--piece-size) + var(--overlap) * 2);
+
+    object-fit: contain;
+
+    user-select: none;
+    pointer-events: none;
+
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
+}
+
+/* TOP LEFT */
+
+.piece-top-left {
+    top: 0;
+    left: 0;
+}
+
+/* TOP RIGHT */
+
+.piece-top-right {
+    top: 0;
+    left: calc(var(--piece-size) - var(--overlap) * 2);
+}
+
+/* BOTTOM LEFT */
+
+.piece-bottom-left {
+    top: calc(var(--piece-size) - var(--overlap) * 2);
+    left: 0;
+}
+
+/* BOTTOM RIGHT */
+
+.piece-moving {
+    top: calc(var(--piece-size) - var(--overlap) * 2);
+    left: calc(var(--piece-size) - var(--overlap) * 2);
+
+    animation: puzzle-search 1.8s linear infinite;
+
+    will-change: transform;
+}
+
+@keyframes puzzle-search {
+    0% {
+        transform: translate(24px, 0);
+    }
+
+    12.5% {
+        transform: translate(17px, 8.5px);
+    }
+
+    25% {
+        transform: translate(0, 12px);
+    }
+
+    37.5% {
+        transform: translate(-17px, 8.5px);
+    }
+
+    50% {
+        transform: translate(-24px, 0);
+    }
+
+    62.5% {
+        transform: translate(-17px, -8.5px);
+    }
+
+    75% {
+        transform: translate(0, -12px);
+    }
+
+    87.5% {
+        transform: translate(17px, -8.5px);
+    }
+
+    100% {
+        transform: translate(24px, 0);
+    }
+}
+
+/* LOADING TEXT */
+
+#loading-label {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+
+    color: white;
+}
+
+/* PROGRESS BAR */
+
+#loading-progress {
+    width: 200px;
+    height: 5px;
+
+    background: #444;
+    border-radius: 5px;
+
+    overflow: hidden;
+}
+
+#loading-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: white;
+
+    transition: width 0.2s ease;
+}
+
+/* ERROR */
+
+#loading-error {
+    max-width: 300px;
+    color: #ff7777;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+body.mobile {
+    text-align: left;
+}
+
+body.mobile #unity-canvas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .piece-moving {
+        animation-duration: 2s;
+    }
+}
