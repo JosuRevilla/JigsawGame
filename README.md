@@ -12,7 +12,7 @@ Use a predefined image: Choose from the images already included in the game.
 
 ## Play the Game
 
-Play in Browser (GitHub Pages): [https://github.com/JosuRevilla/JigsawGame](https://josurevilla.github.io/JigsawGame/)
+Play on GitHub Pages: https://josurevilla.github.io/JigsawGame/
 
 Play on itch.io: https://abotacion.itch.io/jigsawmaker
 
